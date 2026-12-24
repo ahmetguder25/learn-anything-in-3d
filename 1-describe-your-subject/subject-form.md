@@ -18,7 +18,9 @@ LENGTH: normal (short = 8 to 12 steps, normal = 20 to 28, long = 30 to 35)
 
 LANGUAGE: simple English
 
-DEVICES: iPad and computer
+DEVICES: all of them (optional. Name yours if you want it to look best there: Windows PC, Mac, Linux, iPad, iPhone, Android phone or tablet, TV or projector)
+
+SCREEN SIZE: every size (optional. For example: 13-inch tablet, 27-inch monitor, 1920 x 1080, projector in a classroom)
 
 LOOK: bright studio, never dark
 

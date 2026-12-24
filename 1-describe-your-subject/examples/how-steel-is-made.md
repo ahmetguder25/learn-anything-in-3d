@@ -20,7 +20,9 @@ LENGTH: normal (20 to 28 steps)
 
 LANGUAGE: simple English
 
-DEVICES: iPad and computer
+DEVICES: a projector in a classroom, and the students' own phones and tablets
+
+SCREEN SIZE: 1920 x 1080 for the projector, every size for the rest
 
 LOOK: bright studio, never dark. The melt may glow.
 

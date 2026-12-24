@@ -5,7 +5,7 @@ Pick a subject. An AI builds you a 3D lesson that you can watch like a film and 
 
 <p align="center"><img src="images/lesson.webp" alt="A 3D lesson in motion: the layers of a page come apart, a table comes back box by box, a penguin stands on a calendar, a gate throws out a wrong fact, and cards spread over a globe" width="100%"></p>
 
-<p align="center"><sub>Parts of a finished lesson about how AI finds answers in documents (RAG and vectors). <a href="#the-lesson-in-the-pictures-how-ai-finds-answers-in-your-documents">What you see here</a></sub></p>
+<p align="center"><sub><b>This is only one example.</b> Your lesson will be about your own subject, with its own scenes.<br>The one in the film explains how AI finds answers in documents. <a href="about-the-example.md">More about it</a></sub></p>
 
 How is steel made? How does a home loan work? What happens inside a language model? What does your own machine, factory or app really do?
 
@@ -37,31 +37,20 @@ SUBJECT: How a violin makes sound
 - **Real rules behind every slider.** What a browser can calculate is calculated live.
 - **It is honest.** Real, simplified and invented things are marked.
 
-## The lesson in the pictures: how AI finds answers in your documents
+## Where does it work?
 
-All pictures here come from one real lesson with 28 steps. Its subject is the search behind **RAG** (retrieval-augmented generation). RAG means: before an AI answers, it first looks up the right passages in your own documents, so it doesn't have to answer from memory.
+A lesson is a web page, made to fit every screen. You can name your device or screen size in the form, but you don't have to.
 
-Real documents are often dry, so the lesson uses the handbook of an invented zoo. That is why there is a penguin. One question travels through everything: *"What do the black and white birds get for lunch?"* The handbook never says "black and white birds", and it never says "lunch". How can a computer still find the penguins' feeding times?
+| Device | Tested? |
+|---|---|
+| iPad, 13 inch | Yes, a full lesson on a real one |
+| Linux, with Chromium (the engine of Chrome and Edge), Firefox and WebKit (the engine of Safari) | Yes |
+| iPhone, Android phone and tablet | At their screen sizes, in simulated Chromium. Not on real ones yet |
+| Windows, Mac | Should work in any current browser. Not tested yet |
 
-**1. Read the page.** For a computer, a PDF has no words, headings or tables. It only has letters, lines and pictures at certain places. The lesson pulls the page apart and builds the table back, box by box.
+To **build** a lesson you need a coding AI. It can run on Windows, Mac or Linux. On a tablet or phone, use one that runs in the browser.
 
-![A page of a zoo handbook, its text, table lines and picture floating in separate layers](2-build-your-lesson/look/pull-it-apart.png)
-
-**2. Know what is valid.** A rule can start later, be moved or be cancelled. Drag the flags and the penguin to see which rule counts today.
-
-![A calendar in 3D with a green bar, a flag that says "Opens on 1 May" and a penguin that stands on today](2-build-your-lesson/look/move-through-time.png)
-
-**3. Don't trust the AI blindly.** The AI suggests facts from the text. Simple code then looks for the exact quote. Here the AI swapped two digits, 560 instead of 650, and its fact lands on the floor.
-
-![A gate between an AI model and a shelf with three stored facts. A fourth fact lies on the floor, marked "not in the text"](2-build-your-lesson/look/test-it-at-the-gate.png)
-
-**4. Turn meaning into numbers.** The handbook is cut into 65 small cards. A small language model gives each card a list of 384 numbers, called a **vector** or **embedding**. You can imagine it as an arrow. Texts with a similar meaning get arrows that point in a similar direction, even when they share no words. The question becomes an arrow too, and the cards with the smallest angle to it win. The number on each card, for example 0.47, is this closeness (**cosine similarity**).
-
-![A glass globe covered with small cards. Lines show the cards closest to a question](2-build-your-lesson/look/explore-a-landscape.png)
-
-A globe has only 3 directions, not 384, so the picture is a simplified shadow of the real thing. The lesson says so on the same screen. That is what this kit means by honest.
-
-**Your subject will look different.** Steel needs a furnace, not a globe. The kit teaches the AI the method and the look, and it invents new scenes for your subject.
+Something looks wrong on your device? [Tell us](../../issues/new/choose), with a screenshot.
 
 ## What is in the kit
 
@@ -73,6 +62,7 @@ A globe has only 3 directions, not 384, so the picture is a simplified shadow of
 | [`2-build-your-lesson/build-prompt.md`](2-build-your-lesson/build-prompt.md) | what to give to the coding AI, and what to say when something isn't good yet |
 | [`2-build-your-lesson/lesson-kit.md`](2-build-your-lesson/lesson-kit.md) | the guide for the AI: story, scenes, look, honesty, tests. It also contains a small tested engine |
 | [`2-build-your-lesson/look/`](2-build-your-lesson/look) | pictures that show the AI the look |
+| [`about-the-example.md`](about-the-example.md) | what the pictures show, and why there is a penguin |
 | [`AGENTS.md`](AGENTS.md) | short instructions for an AI that opens this repository |
 
 ## Questions
@@ -81,7 +71,7 @@ A globe has only 3 directions, not 384, so the picture is a simplified shadow of
 
 **What does it cost?** The kit is free. The AI tool has its own price or limits. A full lesson is a big job for an AI, so start with a short one of 8 to 12 steps.
 
-**Does the lesson need the internet?** No. A finished lesson is two files and loads nothing from outside.
+**Does the lesson need the internet?** No. A finished lesson is two files and loads nothing from outside. On a computer you open it with a double click. A tablet or phone needs it as a web page.
 
 **How new is this?** Very. The kit was made from two finished lessons that worked well. Yours may be one of the first with a new subject, so expect a few rounds of "make this clearer".
 

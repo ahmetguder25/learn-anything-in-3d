@@ -1,6 +1,6 @@
 # Build prompt
 
-You need an AI that can **write files, run programs and open a browser**. The kit was developed with Claude Code. Other coding tools with the same abilities should work too, but they are not tested yet.
+You need an AI that can **write files, run programs and open a browser**. The kit was developed with Claude Code. Other coding tools with the same abilities should work too, but they are not tested yet. It can run on Windows, Mac or Linux. On an iPad, a phone or a Chromebook, use one that runs in the browser, for example [Claude Code on the web](https://claude.ai/code).
 
 ## The short way: give it the link
 
@@ -32,7 +32,8 @@ Work in a new, separate folder. Don't change my other projects.
 Don't start anything that costs extra money without asking me.
 Never show an invented number as a real one.
 Test it on all screen sizes, look at every step yourself, and tell me what you couldn't test.
-At the end, give me a folder that starts on my computer with one command, and a private web page for my tablet if you can make one.
+It must work on every device. If my-subject.md names a device or a screen size, make it look best there.
+At the end, give me a folder that opens on my computer with a double click, and a private web page for my tablet and phone if you can make one.
 ```
 
 ## When it is ready

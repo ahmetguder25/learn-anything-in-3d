@@ -14,6 +14,11 @@ body:
     attributes:
       label: Which AI did you use?
       placeholder: Claude Code, Codex, Cursor, Gemini CLI ...
+  - type: input
+    id: device
+    attributes:
+      label: On which device did you open the lesson?
+      placeholder: Windows laptop with Edge, Android phone, iPad ...
   - type: textarea
     id: picture
     attributes:

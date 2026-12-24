@@ -21,7 +21,9 @@ LENGTH: normal (20 to 28 steps)
 
 LANGUAGE: simple English
 
-DEVICES: iPad and computer
+DEVICES: 13-inch iPad and Mac
+
+SCREEN SIZE: every size, but best on the iPad
 
 LOOK: bright studio, never dark
 

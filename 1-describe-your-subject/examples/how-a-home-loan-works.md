@@ -20,7 +20,9 @@ LENGTH: short (8 to 12 steps)
 
 LANGUAGE: simple English
 
-DEVICES: phone and computer
+DEVICES: Android phone and Windows laptop
+
+SCREEN SIZE: every size
 
 LOOK: bright studio, never dark
 

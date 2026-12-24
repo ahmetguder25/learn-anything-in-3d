@@ -18,7 +18,8 @@ You are building an interactive 3D lesson. The person's `my-subject.md` says wha
 | WHERE IT CAN GO WRONG | find real cases |
 | LENGTH | normal: 20 to 28 steps (short: 8 to 12, long: 30 to 35) |
 | LANGUAGE | simple English |
-| DEVICES | tablet and computer |
+| DEVICES | all of them: Windows, Mac, Linux, iPad, iPhone, Android |
+| SCREEN SIZE | every size |
 | LOOK | bright studio, never dark |
 | MUST NOT APPEAR | private names, addresses, keys, passwords |
 | SHOW ME THE PLAN FIRST | yes: show only the list of steps and wait. If nobody can answer you, go on |
@@ -203,7 +204,10 @@ Prefer true cases with a source. If a case is invented to explain something, wri
 
 ```sh
 node unpack.mjs lesson-kit.md my-lesson
-cd my-lesson && npm install && npm run build && node start.mjs
+cd my-lesson
+npm install
+npm run build
+node start.mjs
 ```
 
 Replace the example scene and the two example steps with your own. Search for `LESSON TITLE` and for the capital letters in the description line of `src/index.html`, and fill them in.
@@ -233,7 +237,18 @@ You may change the engine if the subject needs it. Keep what the visitor knows: 
 
 **If you can't run programs:** write one HTML file, load exact versions of the libraries from a public code host that your page host allows, and keep all the other rules. Tell the visitor what you couldn't test. This way is not tested with this engine.
 
-## 12. iPad, phone and computer
+## 12. Every device
+
+One lesson has to work everywhere. You never build a second version for another device. If the person named devices or a screen size, make the lesson look best there and test that one first. If they didn't, take all of them.
+
+| Device | Take care of |
+|---|---|
+| Windows, Linux | mouse and keyboard, often 1920 × 1080 or 1366 × 768, sometimes a touch screen too. Windows writes folder names with `\`, so build paths with `path.join`, never by hand |
+| Mac | trackpad: scrolling is fine and fast. Very sharp screens, so textures need enough pixels |
+| iPad, iPhone | Safari. Tap and pinch, no hover. A local file doesn't open well, so give a web address |
+| Android tablet, Android phone | Chrome. Many sizes, some slow models. Few objects and small textures help |
+| Phone held sideways | very little height: the scene on the left, the texts on the right |
+| TV, projector, classroom | read from far away: bigger text, and Play has to carry the whole story without a mouse |
 
 The engine does this already. Keep it when you change something:
 
@@ -247,9 +262,9 @@ The engine does this already. Keep it when you change something:
 
 ## 13. Hand it over
 
-**For the iPad and everywhere: a private web page.** Put `index.html` and `app.js` online together, for example as a private artifact on claude.ai. The page may load nothing from other addresses, so everything is inside these two files. Keep it private, and tell the visitor who can open it. If you have no private place, ask before you use a public one. Don't rely on a local file on an iPad: it needs a web address.
+**For tablets, phones and everywhere: a private web page.** Put `index.html` and `app.js` online together, for example as a private artifact on claude.ai. The page may load nothing from other addresses, so everything is inside these two files. Keep it private, and tell the visitor who can open it. If you have no private place, ask before you use a public one. Don't rely on a local file on a tablet or phone: it needs a web address.
 
-**For the computer: a folder as a zip.** With the source files, a README and one command: `node start.mjs`. It opens the browser. It needs Node.js, but no installation and no internet. Leave out `node_modules`.
+**For the computer: a folder as a zip.** With the source files and a README. On Windows, Mac and Linux a double click on `index.html` opens the lesson in the browser. It needs no installation and no internet. If your lesson loads something with `fetch` or uses a worker, a double click isn't enough: then the person starts it with `node start.mjs`, and needs Node.js. Leave out `node_modules`.
 
 **The README** says how to start it, what is real, what is simplified or invented, the date of the data and the sources.
 
@@ -259,14 +274,14 @@ The engine does this already. Keep it when you change something:
 
 Do all of this before you say that it is ready:
 
-1. `node tools/check.mjs --pics` goes through every step on five screens, uses every control, plays the film's own actions, and finds errors, cut text, small targets, hidden labels and anything that loads from outside. It needs Playwright. For a long lesson, run parts side by side with `--steps 1-10`.
+1. `node tools/check.mjs --pics` goes through every step on eight screens (computer, iPad, Android tablet, phones, a phone held sideways), uses every control, plays the film's own actions, and finds errors, cut text, small targets, hidden labels and anything that loads from outside. It needs Playwright. For a long lesson, run parts side by side with `--steps 1-10`. If the person named a screen size, add `--size 1920x1080`, or `--size 1180x820t` for a touch screen. If you have more browsers, repeat it with `--browser firefox` and `--browser webkit` (the engine of Safari).
 2. **Look at the picture of every step yourself.** A program can't see that a scene is confusing. Ask: what do I notice first? Is it the idea of this step?
 3. Try the drags and taps in the scenes with real motion, with a mouse and with touch.
 4. Let the film run from the first to the last step.
 5. Read every sentence next to the fact sheet.
 6. Unpack the zip in a new folder and start it from there.
 
-Say honestly what you couldn't test, for example a real iPad.
+Say honestly what you couldn't test, for example a real iPad, a real Android phone or a Windows PC.
 
 ## 15. Mistakes that already happened
 
@@ -292,7 +307,7 @@ Say honestly what you couldn't test, for example a real iPad.
 7. Tests, corrections, sentence check.
 8. Private page, zip and a short message.
 
-**The last message** is short: how to open it on the iPad and on the computer, the story in one sentence, a few things to try first, what is real and what is simplified, and what you couldn't test.
+**The last message** is short: how to open it on their devices, the story in one sentence, a few things to try first, what is real and what is simplified, and what you couldn't test.
 
 ---
 
@@ -342,7 +357,9 @@ for (const [, name, body] of text.matchAll(/^#### File: `([\w./-]+)`\n\n~~~~\w*\
 // Bundles src/ into index.html + app.js. Only needed after you change something in src/.
 import * as esbuild from 'esbuild';
 import fs from 'node:fs';
-const here = new URL('.', import.meta.url).pathname,
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const here = path.dirname(fileURLToPath(import.meta.url)) + path.sep, // works on Windows and in folders with spaces
   f = (p) => 'data:font/woff2;base64,' + fs.readFileSync(here + 'node_modules/' + p).toString('base64');
 await esbuild.build({
   entryPoints: [here + 'src/main.js'],
@@ -454,6 +471,7 @@ server.listen(port, '127.0.0.1');
   </head>
   <body>
     <canvas id="c" aria-label="3D scene. Drag to turn, scroll to zoom."></canvas>
+    <div id="veil"></div>
     <main id="story">
       <p id="chapter"></p>
       <h1 id="title" tabindex="-1"></h1>
@@ -551,18 +569,18 @@ h1:focus {
   scrollbar-width: thin;
   pointer-events: none;
 }
-#story::before {
-  content: '';
+/* a soft blur between the scene and the story */
+#veil {
   position: fixed;
   inset: 0 auto var(--bar) 0;
   width: calc(var(--left) + 34px);
-  z-index: -1;
+  pointer-events: none;
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent);
   mask-image: linear-gradient(90deg, #000 88%, transparent);
 }
-#story.veil::before {
+#veil.on {
   background: rgba(247, 248, 246, 0.8);
 }
 #story > * {
@@ -1034,7 +1052,7 @@ input[type='range']::-moz-range-thumb {
     --bar: 92px;
     font-size: 15.5px;
   }
-  #story::before {
+  #veil {
     display: none;
   }
   #story {
@@ -1172,6 +1190,56 @@ input[type='range']::-moz-range-thumb {
     -webkit-touch-callout: none;
     -webkit-user-select: none;
     user-select: none;
+  }
+}
+/* a phone held sideways: the scene on the left, the story and the panel on the right */
+@media (orientation: landscape) and (max-height: 500px) {
+  :root {
+    --bar: 64px !important;
+    font-size: 14px;
+  }
+  #veil,
+  .chap b,
+  .tip,
+  #voice {
+    display: none;
+  }
+  #story {
+    top: 0;
+    left: 50%;
+    width: 50%;
+    padding: 12px 20px 18px;
+    background: rgba(246, 245, 240, 0.985);
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+  #text p {
+    max-width: none;
+  }
+  h1 {
+    font-size: 1.6rem;
+    margin-bottom: 8px;
+  }
+  #see {
+    position: static;
+    width: auto;
+    max-height: none;
+    box-shadow: none;
+    margin-top: 16px;
+  }
+  #bar {
+    padding: 0 20px;
+  }
+  #keys {
+    margin-top: 0;
+  }
+  #keys button {
+    flex: none;
+    min-height: 38px;
+    padding: 4px 16px;
+  }
+  #clock {
+    display: inline;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1386,10 +1454,10 @@ export class ExampleSet extends Set3 {
     for (const z of [-0.95, 0.95]) add(box(0.22, 2.7, 0.22, INK, 0.04), 0, 1.35, z);
     add(box(0.3, 0.26, 2.2, INK, 0.05), 0, 2.75, 0);
     this.lamp = add(new THREE.Mesh(new THREE.SphereGeometry(0.2, 32, 20), matte(GOLD, { roughness: 0.35 })), 0, 3.08, 0);
-    this.good = add(box(3.7, 0.16, 2.95, '#fff', 0.05), 3.6, 0.08, -1.5);
+    this.good = add(box(3.7, 0.16, 2.95, '#fff', 0.05), 3.6, 0.08, -2.1);
     this.bin = add(box(3.6, 0.16, 1.7, '#F4DCD7', 0.05), 3.6, 0.08, 2.1);
     this.names = [
-      ['Ready to go', 3.6, 0.35],
+      ['Ready to go', 3.6, -0.25],
       ['Refused', 3.6, 3.2],
     ].map(([t, px, pz]) => {
       const l = new Label(t, { size: 0.3 });
@@ -2125,9 +2193,12 @@ async function start() {
     clock = 0,
     last = 0,
     told = 0;
-  const phone = matchMedia('(max-width:820px),(max-width:1100px) and (orientation:portrait)');
+  const phone = matchMedia('(max-width:820px),(max-width:1100px) and (orientation:portrait)'),
+    sideways = matchMedia('(orientation:landscape) and (max-height:500px)'); // the same rules as in style.css
+  // WebKit on Linux paints the text into the blur behind it. Safari doesn't.
+  if (/Linux.*Version\/.*Safari/.test(navigator.userAgent) && !/Chrome|Android/.test(navigator.userAgent)) $('#veil').style.cssText = 'backdrop-filter:none;-webkit-backdrop-filter:none';
   const place = () => {
-    if (phone.matches) {
+    if (phone.matches || sideways.matches) {
       if (see.parentNode !== $('#story')) $('#story').append(see);
     } else if (see.parentNode !== document.body) $('#recenter').before(see);
   };
@@ -2136,6 +2207,7 @@ async function start() {
       h = innerHeight,
       s = $('#story').getBoundingClientRect(),
       b = $('#bar').getBoundingClientRect();
+    if (sideways.matches) return { x: 0, y: 0, w: s.left, h: b.top };
     if (phone.matches) return { x: 0, y: 0, w, h: s.top };
     const l = s.width - 34,
       r = ctx.step?.see ? see.getBoundingClientRect().width + 34 : 24;
@@ -2193,7 +2265,7 @@ async function start() {
         if (ctx.set !== old) old.g.visible = false;
       });
     }
-    $('#story').classList.toggle('veil', !!s.veil);
+    $('#veil').classList.toggle('on', !!s.veil);
     $('#chapter').textContent = CHAPTERS[s.ch];
     $('#title').textContent = s.title;
     $('#text').innerHTML = say(s.text);
@@ -2377,18 +2449,20 @@ async function start() {
 }
 start().catch((e) => {
   console.error(e);
-  $('#boot').innerHTML = `<p>The 3D view could not start: ${String(e.message || e)}.<br>Please try a current version of Chrome, Edge, Firefox or Safari.</p>`;
+  $('#boot').innerHTML = `<p>The 3D view could not start: ${String(e.message || e).replace(/\.+$/, '')}.<br>Please try a current version of Chrome, Edge, Firefox or Safari.</p>`;
 });
 ~~~~
 
 #### File: `tools/check.mjs`
 
 ~~~~js
-// Goes through every step on five screens like a person: uses every control, reads every panel, plays the film's own actions.
+// Goes through every step on eight screens like a person: uses every control, reads every panel, plays the film's own actions.
 //   node tools/check.mjs                              everything
 //   node tools/check.mjs --pics                       and a picture of every step in shots/
 //   node tools/check.mjs --steps 1-10 --only desktop,phone   a part of it (long lessons: run parts side by side)
-// Needs Playwright with Chromium. It serves the page as a strict web host does: nothing may load from outside.
+//   node tools/check.mjs --size 1920x1080             only this screen size; --size 1180x820t is a touch screen
+//   node tools/check.mjs --browser firefox            in another browser: firefox or webkit (the engine of Safari)
+// Needs Playwright once: npm install -D playwright, then npx playwright install chromium (or firefox, webkit). It serves the page as a strict web host does: nothing may load from outside.
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -2398,13 +2472,17 @@ const here = path.resolve(import.meta.dirname, '..'),
   opt = (n) => process.argv[process.argv.indexOf(n) + 1 || Infinity],
   [from, to] = (opt('--steps') || '1-999').split('-').map(Number),
   only = opt('--only')?.split(','),
-  { chromium } = createRequire(import.meta.url)('playwright');
+  kind = opt('--browser') || 'chromium',
+  engine = createRequire(import.meta.url)('playwright')[kind];
 const SCREENS = [
   ['desktop', 1440, 900],
   ['laptop', 1280, 720],
   ['ipad-wide', 1376, 940, 1],
   ['ipad-tall', 1032, 1284, 1],
+  ['android-tablet', 1280, 800, 1],
   ['phone', 390, 844, 1],
+  ['android-phone', 412, 915, 1],
+  ['phone-sideways', 844, 390, 1],
 ];
 const csp =
   "sandbox allow-scripts; default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; connect-src 'self'";
@@ -2416,7 +2494,7 @@ const server = http.createServer((q, r) => {
 });
 await new Promise((ok) => server.listen(0, '127.0.0.1', ok));
 const home = `http://127.0.0.1:${server.address().port}/`;
-const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+const browser = await engine.launch(kind === 'chromium' ? { args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] } : {});
 const look = () => {
   // runs inside the page
   const $ = (s) => document.querySelector(s),
@@ -2449,7 +2527,7 @@ const look = () => {
     if (Math.min(...xs) < f.x - 4 || Math.max(...xs) > f.x + f.w + 4 || Math.min(...ys) < f.y - 14 || Math.max(...ys) > f.y + f.h + 14) hid.push(o.text);
   });
   const side = see.parentNode !== story,
-    small = innerWidth < 1100 && innerHeight > innerWidth,
+    small = (innerWidth < 1100 && innerHeight > innerWidth) || innerHeight <= 500, // here the story may scroll
     all = [...document.querySelectorAll('#story *,#see *')];
   return {
     id: step.id,
@@ -2464,7 +2542,7 @@ const look = () => {
   };
 };
 async function visit([name, width, height, touch]) {
-  const page = await browser.newPage({ viewport: { width, height }, hasTouch: !!touch, isMobile: !!touch }),
+  const page = await browser.newPage({ viewport: { width, height }, hasTouch: !!touch, ...(kind === 'firefox' ? {} : { isMobile: !!touch }) }),
     bad = new Set();
   let ok = 0;
   const t0 = Date.now(),
@@ -2540,7 +2618,8 @@ async function visit([name, width, height, touch]) {
   );
   return bad.size;
 }
-const list = SCREENS.filter((s) => !only || only.includes(s[0]));
+const own = opt('--size')?.match(/^(\d+)x(\d+)(t?)$/),
+  list = own ? [['your-screen', +own[1], +own[2], own[3] ? 1 : 0]] : SCREENS.filter((s) => !only || only.includes(s[0]));
 let sum = 0;
 await Promise.all(
   [0, 1, 2].map(async () => {
