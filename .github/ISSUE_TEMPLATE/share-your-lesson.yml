@@ -1,0 +1,25 @@
+name: Show your lesson
+description: Share what you built, or what went wrong
+title: "Lesson: "
+body:
+  - type: input
+    id: subject
+    attributes:
+      label: What is it about?
+      placeholder: How a violin makes sound
+    validations:
+      required: true
+  - type: input
+    id: tool
+    attributes:
+      label: Which AI did you use?
+      placeholder: Claude Code, Codex, Cursor, Gemini CLI ...
+  - type: textarea
+    id: picture
+    attributes:
+      label: Picture, video or link
+      description: Drag a picture into this field.
+  - type: textarea
+    id: notes
+    attributes:
+      label: What worked well, and what didn't?
