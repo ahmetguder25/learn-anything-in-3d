@@ -37,6 +37,23 @@ SUBJECT: How a violin makes sound
 - **Real rules behind every slider.** What a browser can calculate is calculated live.
 - **It is honest.** Real, simplified and invented things are marked.
 
+## A look inside
+
+Four kinds of scenes from the example lesson. The AI invents new ones that fit your subject.
+
+<table>
+<tr>
+<td width="50%" valign="top"><a href="2-build-your-lesson/look/pull-it-apart.png"><img src="images/pull-it-apart.webp" alt="A page of a zoo handbook, its text, table lines and picture floating in separate layers" width="100%"></a><br><b>Pull it apart</b><br>A slider separates the layers. This could also be an engine, a house wall or a cell.</td>
+<td width="50%" valign="top"><a href="2-build-your-lesson/look/move-through-time.png"><img src="images/move-through-time.webp" alt="A calendar in 3D with a green bar, a flag that says Opens on 1 May and a penguin that stands on today" width="100%"></a><br><b>Move through time</b><br>Drag things along a calendar. This could also be a loan, a season or a recipe.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="2-build-your-lesson/look/test-it-at-the-gate.png"><img src="images/test-it-at-the-gate.webp" alt="A gate between an AI model and a shelf with three stored facts. A fourth fact lies on the floor" width="100%"></a><br><b>Test it at the gate</b><br>A check lets good things pass and throws bad ones out. This could also be a quality test or airport security.</td>
+<td width="50%" valign="top"><a href="2-build-your-lesson/look/explore-a-landscape.png"><img src="images/explore-a-landscape.webp" alt="A glass globe covered with small cards. Lines show the cards closest to a question" width="100%"></a><br><b>Explore a landscape</b><br>Things that belong together live close together. This could also be stars, languages or music.</td>
+</tr>
+</table>
+
+Click a picture to see it in full size. What the penguin is doing there: [about the example](about-the-example.md).
+
 ## Where does it work?
 
 A lesson is a web page, made to fit every screen. You can name your device or screen size in the form, but you don't have to.
